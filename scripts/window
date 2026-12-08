@@ -1,0 +1,91 @@
+#!/bin/bash
+# window — arrange and name every Terminal.app window on the main display.
+# Part of ClaudeWindows: https://github.com/ninodinoo/ClaudeWindows
+#
+# Usage: window [grid|columns|rows|focus|stack] [gap]
+#        window rects '{"f":true,"r":[[x,y,w,h],...]}' [gap]   fractions 0..1 (used by /window)
+#        window names   rename only, move nothing
+#        window count   number of visible windows
+mode="${1:-grid}"; [ $# -gt 0 ] && shift
+if [ "$mode" = rects ]; then spec="$1"; shift; else spec='{}'; fi
+exec osascript -l JavaScript - "$mode" "$spec" "${1:-8}" <<'JXA'
+ObjC.import('AppKit');
+function run(argv) {
+  let mode = argv[0];
+  const spec = JSON.parse(argv[1] || '{}'), gap = parseInt(argv[2], 10) || 0;
+  const scr = $.NSScreen.mainScreen, full = scr.frame, vf = scr.visibleFrame;
+  const X = vf.origin.x, Y = full.size.height - (vf.origin.y + vf.size.height);
+  const W = vf.size.width, H = vf.size.height;
+
+  const term = Application('Terminal');
+  const sa = Application.currentApplication(); sa.includeStandardAdditions = true;
+  let wins = term.windows().filter(w => { try { return w.visible() && !w.miniaturized(); } catch (e) { return false; } });
+  const n = wins.length;
+  if (mode === 'count') return String(n);
+  if (!n) return 'No visible Terminal windows.';
+  const front = wins[0];
+  wins.sort((a, b) => a.id() - b.id());           // stable order: creation order
+
+  const place = (w, x, y, ww, hh) => {
+    w.bounds = { x: Math.round(X + x + gap / 2), y: Math.round(Y + y + gap / 2),
+                 width: Math.round(ww - gap), height: Math.round(hh - gap) };
+  };
+  const frontFirst = () => [front].concat(wins.filter(w => w.id() !== front.id()));
+  const grid = (cols) => {
+    const rows = Math.ceil(n / cols), r = [];
+    for (let i = 0; i < n; i++) {
+      const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
+      r.push([(i - row * cols) / inRow, row / rows, 1 / inRow, 1 / rows]);
+    }
+    return r;
+  };
+
+  let order = wins, rects = null;
+  switch (mode) {
+    case 'names': break;
+    case 'rects': rects = spec.r || []; if (spec.f) order = frontFirst(); break;
+    case 'columns': rects = grid(n); break;
+    case 'rows': rects = grid(1); break;
+    case 'focus':
+      order = frontFirst();
+      rects = n === 1 ? [[0, 0, 1, 1]] : [[0, 0, 0.6, 1]].concat(
+        Array.from({ length: n - 1 }, (_, i) => [0.6, i / (n - 1), 0.4, 1 / (n - 1)]));
+      break;
+    case 'stack': {
+      const d = n > 1 ? Math.min(0.1, 0.4 / (n - 1)) : 0;
+      rects = order.map((_, i) => [i * d, i * d * 1.5, 0.6, 0.6]); break;
+    }
+    default: mode = 'grid'; rects = grid(n <= 3 ? n : Math.ceil(Math.sqrt(n)));
+  }
+  if (rects && rects.length) order.forEach((w, i) => {
+    const [x, y, ww, hh] = rects[Math.min(i, rects.length - 1)];
+    place(w, x * W, y * H, ww * W, hh * H);
+  });
+
+  // Name each window: position number + the session's current topic + project folder.
+  const nums = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
+  const home = sa.doShellScript('echo $HOME');
+  const names = [];
+  order.forEach((w, i) => {
+    try {
+      const tab = w.selectedTab(), tty = tab.tty().replace('/dev/', '');
+      let topic = (tab.customTitle() || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+      topic = topic.replace(/^[①-⑫]\s*/, '').split(' · ')[0];
+      let dir = '';
+      try {
+        const pid = sa.doShellScript(`ps -t ${tty} -o pid=,comm= | awk '/claude/{print $1; exit}'`)
+          || sa.doShellScript(`ps -t ${tty} -o pid=,stat= | awk '$2 ~ /\\+/{p=$1} END{print p}'`);
+        if (pid) dir = sa.doShellScript(`lsof -a -p ${pid} -d cwd -Fn | sed -n 's/^n//p'`);
+      } catch (e) {}
+      const folder = dir && dir !== home ? dir.split('/').pop() : '';
+      if (!topic) topic = folder || 'Terminal';
+      const title = `${nums[i] || (i + 1)} ${topic}${folder && folder !== topic ? ' · ' + folder : ''}`;
+      tab.titleDisplaysShellPath = false; tab.titleDisplaysWindowSize = false;
+      tab.titleDisplaysDeviceName = false; tab.titleDisplaysCustomTitle = true;
+      tab.customTitle = title;
+      names.push(title);
+    } catch (e) {}
+  });
+  return `${n} window${n === 1 ? '' : 's'} ${mode === 'names' ? 'renamed' : 'arranged'}: ` + names.join('  ');
+}
+JXA

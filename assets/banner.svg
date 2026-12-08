@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14100e"/>
+      <stop offset="1" stop-color="#241712"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d97757" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#d97757" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#dots)"/>
+  <ellipse cx="880" cy="250" rx="320" ry="150" fill="url(#glow)"/>
+
+  <!-- Title -->
+  <text x="72" y="112" font-size="64" font-weight="800" fill="#f5efe9" letter-spacing="-1.5">Claude<tspan fill="#d97757">Windows</tspan></text>
+  <text x="74" y="156" font-size="24" fill="#b8aca4">Type /window → pick a layout → every session in its place.</text>
+
+  <!-- Picker card -->
+  <g transform="translate(72,200)" font-family="'SF Mono', Menlo, Consolas, monospace">
+    <rect width="420" height="176" rx="14" fill="#0b0908" stroke="#3a3330" stroke-width="1.5"/>
+    <text x="22" y="34" font-size="15" fill="#d97757">❯ <tspan fill="#f5efe9">/window</tspan></text>
+    <g transform="translate(22,52)">
+      <rect width="118" height="100" rx="8" fill="none" stroke="#d97757" stroke-width="2"/>
+      <text x="10" y="20" font-size="12" fill="#d97757">▶ Focus</text>
+      <rect x="10" y="30" width="58" height="60" rx="3" fill="none" stroke="#f5efe9" stroke-opacity="0.7"/>
+      <rect x="72" y="30" width="36" height="28" rx="3" fill="none" stroke="#f5efe9" stroke-opacity="0.7"/>
+      <rect x="72" y="62" width="36" height="28" rx="3" fill="none" stroke="#f5efe9" stroke-opacity="0.7"/>
+    </g>
+    <g transform="translate(150,52)">
+      <rect width="118" height="100" rx="8" fill="none" stroke="#3a3330" stroke-width="1.5"/>
+      <text x="10" y="20" font-size="12" fill="#b8aca4">Grid</text>
+      <rect x="10" y="30" width="30" height="60" rx="3" fill="none" stroke="#7d726b"/>
+      <rect x="44" y="30" width="30" height="60" rx="3" fill="none" stroke="#7d726b"/>
+      <rect x="78" y="30" width="30" height="60" rx="3" fill="none" stroke="#7d726b"/>
+    </g>
+    <g transform="translate(278,52)">
+      <rect width="118" height="100" rx="8" fill="none" stroke="#3a3330" stroke-width="1.5"/>
+      <text x="10" y="20" font-size="12" fill="#b8aca4">Rows</text>
+      <rect x="10" y="30" width="98" height="18" rx="3" fill="none" stroke="#7d726b"/>
+      <rect x="10" y="51" width="98" height="18" rx="3" fill="none" stroke="#7d726b"/>
+      <rect x="10" y="72" width="98" height="18" rx="3" fill="none" stroke="#7d726b"/>
+    </g>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M520 288 H596" stroke="#d97757" stroke-width="3" stroke-linecap="round"/>
+  <path d="M586 276 L600 288 L586 300" fill="none" stroke="#d97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Screen with arranged terminals -->
+  <g transform="translate(628,188)" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12">
+    <rect width="500" height="200" rx="14" fill="#0b0908" stroke="#3a3330" stroke-width="1.5"/>
+    <g transform="translate(10,10)">
+      <rect width="290" height="180" rx="8" fill="#1a1412" stroke="#d97757" stroke-width="1.5"/>
+      <circle cx="14" cy="14" r="4" fill="#ff5f57"/><circle cx="27" cy="14" r="4" fill="#febc2e"/><circle cx="40" cy="14" r="4" fill="#28c840"/>
+      <text x="56" y="18" fill="#f5efe9">① Refactor auth flow · api</text>
+      <text x="14" y="50" fill="#7d726b">✻ Thinking…</text>
+    </g>
+    <g transform="translate(306,10)">
+      <rect width="184" height="87" rx="8" fill="#1a1412" stroke="#3a3330"/>
+      <circle cx="14" cy="14" r="4" fill="#ff5f57"/><circle cx="27" cy="14" r="4" fill="#febc2e"/><circle cx="40" cy="14" r="4" fill="#28c840"/>
+      <text x="52" y="18" fill="#f5efe9">② Fix CI · web</text>
+    </g>
+    <g transform="translate(306,103)">
+      <rect width="184" height="87" rx="8" fill="#1a1412" stroke="#3a3330"/>
+      <circle cx="14" cy="14" r="4" fill="#ff5f57"/><circle cx="27" cy="14" r="4" fill="#febc2e"/><circle cx="40" cy="14" r="4" fill="#28c840"/>
+      <text x="52" y="18" fill="#f5efe9">③ Write docs</text>
+    </g>
+  </g>
+</svg>

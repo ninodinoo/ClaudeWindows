@@ -1,0 +1,15 @@
+{
+  "name": "claudewindows",
+  "description": "ClaudeWindows: arrange and name your Claude Code terminal windows with /window.",
+  "owner": {
+    "name": "ninodinoo",
+    "url": "https://github.com/ninodinoo"
+  },
+  "plugins": [
+    {
+      "name": "window-layouts",
+      "source": "./",
+      "description": "/window: tile your Claude Code terminal windows from a picker with ASCII previews."
+    }
+  ]
+}

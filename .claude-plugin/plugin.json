@@ -1,0 +1,10 @@
+{
+  "name": "window-layouts",
+  "version": "1.0.0",
+  "description": "/window: tile your Claude Code terminal windows from a picker with ASCII previews, name them by what each session is doing, and save your own layouts.",
+  "author": { "name": "ninodinoo", "url": "https://github.com/ninodinoo" },
+  "homepage": "https://github.com/ninodinoo/ClaudeWindows",
+  "repository": "https://github.com/ninodinoo/ClaudeWindows",
+  "license": "MIT",
+  "keywords": ["macos", "terminal", "window-management", "tiling", "layout"]
+}
